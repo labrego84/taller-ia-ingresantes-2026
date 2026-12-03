@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claves para utilizar la IA · Taller para ingresantes 2026 · Participación de los estudiantes</title>
+<style>
+:root{--color-fg:#1d1d1b;--color-fg-muted:#5f5e5a;--color-bg:#ffffff;--color-panel:#faf9f6;--color-border-line:#e4e1d9;--color-ok:#2e7d4f;--color-warn:#b86e12;--color-bad:#b8372b;
+--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
+--cds-font-size-caption:12.5px;--cds-font-size-body:15px;--cds-font-size-heading:19px;--cds-font-size-title:30px;--cds-font-weight-medium:600;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:20px;--cds-gap-xl:36px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-lg:18px;--cds-radius:10px;
+--cds-chart-muted:#c9c4b8;--cds-chart-grid:#efece5;--cds-chart-axis:#b9b5ab;--cds-text-secondary:#66645e;--cds-surface-popover:#ffffff;--cds-border:#dcd8ce;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.12)}
+@media (prefers-color-scheme: dark){:root{--color-fg:#ecebe6;--color-fg-muted:#a9a79f;--color-bg:#1c1c1a;--color-panel:#252523;--color-border-line:#3a3936;--cds-chart-muted:#5c5a54;--cds-chart-grid:#2f2e2b;--cds-chart-axis:#55534d;--cds-text-secondary:#a9a79f;--cds-surface-popover:#2a2a27;--cds-border:#44433f}}
+body{margin:0;background:var(--color-bg);color:var(--color-fg)}
+.aa-page{max-width:1100px;margin:0 auto;padding:28px 20px 48px}
+.aa-credit{margin-top:28px;font-size:12px;color:var(--color-fg-muted)}
+</style>
+<style>
+.aa { display:flex; flex-direction:column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.aa-head h1 { font-family: var(--font-anthropic-serif); font-weight:400; font-size: var(--cds-font-size-title); margin:0 0 var(--cds-gap-xs); line-height:1.2; }
+.aa-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin:0 0 var(--cds-gap-md); }
+.aa-lead { font-size: var(--cds-font-size-heading); line-height:1.45; margin:0; max-width: 60em; }
+.aa-lead b, .aa-note b { font-variant-numeric: tabular-nums; }
+.aa-kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: var(--cds-gap-md); }
+.aa-card { background: var(--color-panel); border:1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.aa-kpi .aa-k-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.aa-kpi .aa-k-val { font-family: var(--font-anthropic-serif); font-weight:400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; line-height:1.1; }
+.aa-kpi .aa-k-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.aa-sec h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin:0 0 var(--cds-gap-xs); }
+.aa-sec > p, .aa-desc { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); margin: 0 0 var(--cds-gap-md); max-width: 62em; line-height:1.45; }
+.aa-grid2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: var(--cds-gap-lg); }
+.aa-card h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin:0 0 var(--cds-gap-xs); }
+.aa-card .aa-desc { font-size: var(--cds-font-size-caption); margin-bottom: var(--cds-gap-sm); }
+.aa-chart { position:relative; min-height: 220px; width:100%; }
+.aa-chart svg { display:block; overflow:visible; }
+.aa-chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.aa-chart .aa-vlab { fill: var(--color-fg); }
+.aa-tip { position:absolute; pointer-events:none; background: var(--cds-surface-popover); border:1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg); max-width: 240px; z-index:5; line-height:1.4; }
+.aa-hb { display:flex; flex-direction:column; gap: var(--cds-gap-sm); min-height: 120px; position:relative; }
+.aa-hb-row { display:grid; grid-template-columns: minmax(90px, 38%) 1fr auto; gap: var(--cds-gap-sm); align-items:center; font-size: var(--cds-font-size-caption); }
+.aa-hb-lab { color: var(--color-fg); line-height:1.25; }
+.aa-hb-lab small { display:block; color: var(--color-fg-muted); }
+.aa-hb-track { height: 14px; background: var(--cds-chart-grid); border-radius: 3px; position:relative; overflow:hidden; }
+.aa-hb-fill { position:absolute; left:0; top:0; bottom:0; border-radius:3px; }
+.aa-hb-fill2 { position:absolute; left:0; top:4px; bottom:4px; border-radius:2px; opacity:.95; }
+.aa-hb-val { font-variant-numeric: tabular-nums; min-width: 4.5em; text-align:right; }
+.aa-legend { display:flex; flex-wrap:wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
+.aa-legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px; background: var(--sw); }
+.aa-heat { display:grid; grid-template-columns: 34px repeat(24, 1fr); gap:2px; font-size: 10px; color: var(--cds-text-secondary); position:relative; min-height:160px; }
+.aa-heat div { min-height: 18px; border-radius:2px; }
+.aa-heat .aa-hl { display:flex; align-items:center; }
+.aa-heat .aa-hh { text-align:center; min-height:auto; }
+.aa-tablewrap { overflow-x:auto; }
+.aa-table { width:100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.aa-table th, .aa-table td { padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); text-align:right; white-space:nowrap; }
+.aa-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); cursor:pointer; vertical-align:bottom; white-space:normal; min-width: 64px; user-select:none; }
+.aa-table th:first-child, .aa-table td:first-child { text-align:left; }
+.aa-table tr.aa-muted td { color: var(--color-fg-muted); font-style: italic; }
+.aa-table td.aa-low { color: var(--color-bad); }
+.aa-table td.aa-warn { color: var(--color-warn); font-weight: var(--cds-font-weight-medium); }
+.aa-qs { margin:0; padding-left: 1.2em; line-height:1.55; }
+.aa-qs li { margin-bottom: var(--cds-gap-sm); }
+.aa-foot details { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height:1.5; }
+.aa-foot summary { cursor:pointer; color: var(--color-fg); font-size: var(--cds-font-size-body); }
+.aa-foot ul { padding-left: 1.2em; }
+.aa-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+@media print { .aa-sec { break-inside: avoid; } }
+</style>
+
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script>
+window.AA_DATA={"resumen": [{"edicion": "E1", "participantes": 23, "eventos": 40, "desde": "2026-05-03", "hasta": "2026-11-15", "abrieron_tarea": 3, "entregaron_reg": 0, "calificados": 0, "vieron_retro": 1, "calif_y_retro": 0, "descargaron_pres": 2, "asistencia": 0, "asis_calificados": 0, "noasis_calificados": null, "pct_movil": 7.5, "dias_mediana": 1.0, "eventos_mediana": 1.0, "activos_desde_julio": 12, "eventos_desde_julio": 19, "pct_tarea": 13.0, "pct_calificados": 0.0, "pct_retro": 4.3}, {"edicion": "E2", "participantes": 68, "eventos": 1114, "desde": "2026-04-30", "hasta": "2026-11-28", "abrieron_tarea": 47, "entregaron_reg": 12, "calificados": 43, "vieron_retro": 40, "calif_y_retro": 40, "descargaron_pres": 10, "asistencia": 0, "asis_calificados": 0, "noasis_calificados": null, "pct_movil": 13.1, "dias_mediana": 3.0, "eventos_mediana": 9.0, "activos_desde_julio": 18, "eventos_desde_julio": 45, "pct_tarea": 69.1, "pct_calificados": 63.2, "pct_retro": 58.8}, {"edicion": "E3", "participantes": 45, "eventos": 1112, "desde": "2026-05-13", "hasta": "2026-11-02", "abrieron_tarea": 27, "entregaron_reg": 18, "calificados": 18, "vieron_retro": 18, "calif_y_retro": 18, "descargaron_pres": 22, "asistencia": 32, "asis_calificados": 18, "noasis_calificados": 0, "pct_movil": 17.2, "dias_mediana": 4.0, "eventos_mediana": 17.0, "activos_desde_julio": 13, "eventos_desde_julio": 30, "pct_tarea": 60.0, "pct_calificados": 40.0, "pct_retro": 40.0}], "semanal": [{"edicion": "E2", "semana": "2026-04-27", "activos": 25, "pct_activos": 36.8, "eventos": 190, "entregas": 5}, {"edicion": "E2", "semana": "2026-05-04", "activos": 28, "pct_activos": 41.2, "eventos": 157, "entregas": 1}, {"edicion": "E2", "semana": "2026-05-11", "activos": 31, "pct_activos": 45.6, "eventos": 245, "entregas": 2}, {"edicion": "E2", "semana": "2026-05-18", "activos": 31, "pct_activos": 45.6, "eventos": 225, "entregas": 2}, {"edicion": "E2", "semana": "2026-05-25", "activos": 18, "pct_activos": 26.5, "eventos": 193, "entregas": 2}, {"edicion": "E2", "semana": "2026-06-01", "activos": 13, "pct_activos": 19.1, "eventos": 44, "entregas": 0}, {"edicion": "E2", "semana": "2026-06-08", "activos": 3, "pct_activos": 4.4, "eventos": 8, "entregas": 0}, {"edicion": "E2", "semana": "2026-06-15", "activos": 4, "pct_activos": 5.9, "eventos": 5, "entregas": 0}, {"edicion": "E2", "semana": "2026-06-22", "activos": 2, "pct_activos": 2.9, "eventos": 2, "entregas": 0}, {"edicion": "E2", "semana": "2026-06-29", "activos": 1, "pct_activos": 1.5, "eventos": 3, "entregas": 0}, {"edicion": "E3", "semana": "2026-04-27", "activos": 0, "pct_activos": 0.0, "eventos": 0, "entregas": 0}, {"edicion": "E3", "semana": "2026-05-04", "activos": 0, "pct_activos": 0.0, "eventos": 0, "entregas": 0}, {"edicion": "E3", "semana": "2026-05-11", "activos": 41, "pct_activos": 91.1, "eventos": 379, "entregas": 2}, {"edicion": "E3", "semana": "2026-05-18", "activos": 21, "pct_activos": 46.7, "eventos": 215, "entregas": 6}, {"edicion": "E3", "semana": "2026-05-25", "activos": 21, "pct_activos": 46.7, "eventos": 270, "entregas": 10}, {"edicion": "E3", "semana": "2026-06-01", "activos": 9, "pct_activos": 20.0, "eventos": 38, "entregas": 0}, {"edicion": "E3", "semana": "2026-06-08", "activos": 11, "pct_activos": 24.4, "eventos": 50, "entregas": 0}, {"edicion": "E3", "semana": "2026-06-15", "activos": 14, "pct_activos": 31.1, "eventos": 97, "entregas": 0}, {"edicion": "E3", "semana": "2026-06-22", "activos": 6, "pct_activos": 13.3, "eventos": 20, "entregas": 0}, {"edicion": "E3", "semana": "2026-06-29", "activos": 4, "pct_activos": 8.9, "eventos": 18, "entregas": 0}], "meses": [{"edicion": "E1", "mes": "2026-05", "activos": 10, "eventos": 19}, {"edicion": "E1", "mes": "2026-06", "activos": 2, "eventos": 2}, {"edicion": "E1", "mes": "2026-07", "activos": 2, "eventos": 2}, {"edicion": "E1", "mes": "2026-08", "activos": 7, "eventos": 9}, {"edicion": "E1", "mes": "2026-09", "activos": 3, "eventos": 3}, {"edicion": "E1", "mes": "2026-10", "activos": 2, "eventos": 2}, {"edicion": "E1", "mes": "2026-11", "activos": 1, "eventos": 3}, {"edicion": "E2", "mes": "2026-05", "activos": 54, "eventos": 875}, {"edicion": "E2", "mes": "2026-06", "activos": 21, "eventos": 59}, {"edicion": "E2", "mes": "2026-07", "activos": 4, "eventos": 6}, {"edicion": "E2", "mes": "2026-08", "activos": 9, "eventos": 22}, {"edicion": "E2", "mes": "2026-09", "activos": 4, "eventos": 13}, {"edicion": "E2", "mes": "2026-10", "activos": 2, "eventos": 2}, {"edicion": "E2", "mes": "2026-11", "activos": 2, "eventos": 2}, {"edicion": "E3", "mes": "2026-05", "activos": 44, "eventos": 864}, {"edicion": "E3", "mes": "2026-06", "activos": 20, "eventos": 218}, {"edicion": "E3", "mes": "2026-07", "activos": 5, "eventos": 12}, {"edicion": "E3", "mes": "2026-08", "activos": 9, "eventos": 14}, {"edicion": "E3", "mes": "2026-09", "activos": 0, "eventos": 0}, {"edicion": "E3", "mes": "2026-10", "activos": 0, "eventos": 0}, {"edicion": "E3", "mes": "2026-11", "activos": 1, "eventos": 4}], "componentes": [{"edicion": "E2", "tipo": "Archivo", "eventos": 18, "pct": 1.6, "participantes": 10}, {"edicion": "E2", "tipo": "Curso", "eventos": 313, "pct": 28.1, "participantes": 62}, {"edicion": "E2", "tipo": "Tarea", "eventos": 783, "pct": 70.3, "participantes": 47}, {"edicion": "E3", "tipo": "Archivo", "eventos": 52, "pct": 4.7, "participantes": 22}, {"edicion": "E3", "tipo": "Asistencia", "eventos": 117, "pct": 10.5, "participantes": 32}, {"edicion": "E3", "tipo": "Curso", "eventos": 355, "pct": 31.9, "participantes": 45}, {"edicion": "E3", "tipo": "Tarea", "eventos": 588, "pct": 52.9, "participantes": 27}], "horarios": [{"dia_n": 0, "hora": 0, "eventos": 1}, {"dia_n": 0, "hora": 1, "eventos": 4}, {"dia_n": 0, "hora": 3, "eventos": 3}, {"dia_n": 0, "hora": 6, "eventos": 2}, {"dia_n": 0, "hora": 8, "eventos": 40}, {"dia_n": 0, "hora": 9, "eventos": 4}, {"dia_n": 0, "hora": 10, "eventos": 12}, {"dia_n": 0, "hora": 11, "eventos": 30}, {"dia_n": 0, "hora": 12, "eventos": 25}, {"dia_n": 0, "hora": 13, "eventos": 26}, {"dia_n": 0, "hora": 14, "eventos": 9}, {"dia_n": 0, "hora": 15, "eventos": 31}, {"dia_n": 0, "hora": 16, "eventos": 20}, {"dia_n": 0, "hora": 17, "eventos": 14}, {"dia_n": 0, "hora": 18, "eventos": 59}, {"dia_n": 0, "hora": 19, "eventos": 12}, {"dia_n": 0, "hora": 20, "eventos": 16}, {"dia_n": 0, "hora": 21, "eventos": 31}, {"dia_n": 0, "hora": 22, "eventos": 35}, {"dia_n": 0, "hora": 23, "eventos": 17}, {"dia_n": 1, "hora": 0, "eventos": 9}, {"dia_n": 1, "hora": 5, "eventos": 2}, {"dia_n": 1, "hora": 7, "eventos": 4}, {"dia_n": 1, "hora": 8, "eventos": 4}, {"dia_n": 1, "hora": 9, "eventos": 9}, {"dia_n": 1, "hora": 10, "eventos": 7}, {"dia_n": 1, "hora": 11, "eventos": 8}, {"dia_n": 1, "hora": 12, "eventos": 13}, {"dia_n": 1, "hora": 13, "eventos": 13}, {"dia_n": 1, "hora": 14, "eventos": 2}, {"dia_n": 1, "hora": 15, "eventos": 7}, {"dia_n": 1, "hora": 16, "eventos": 1}, {"dia_n": 1, "hora": 17, "eventos": 16}, {"dia_n": 1, "hora": 18, "eventos": 10}, {"dia_n": 1, "hora": 19, "eventos": 12}, {"dia_n": 1, "hora": 20, "eventos": 3}, {"dia_n": 1, "hora": 22, "eventos": 19}, {"dia_n": 1, "hora": 23, "eventos": 5}, {"dia_n": 2, "hora": 0, "eventos": 16}, {"dia_n": 2, "hora": 4, "eventos": 4}, {"dia_n": 2, "hora": 5, "eventos": 1}, {"dia_n": 2, "hora": 8, "eventos": 8}, {"dia_n": 2, "hora": 9, "eventos": 3}, {"dia_n": 2, "hora": 10, "eventos": 24}, {"dia_n": 2, "hora": 11, "eventos": 1}, {"dia_n": 2, "hora": 12, "eventos": 1}, {"dia_n": 2, "hora": 13, "eventos": 9}, {"dia_n": 2, "hora": 14, "eventos": 12}, {"dia_n": 2, "hora": 15, "eventos": 16}, {"dia_n": 2, "hora": 16, "eventos": 16}, {"dia_n": 2, "hora": 17, "eventos": 10}, {"dia_n": 2, "hora": 18, "eventos": 15}, {"dia_n": 2, "hora": 19, "eventos": 20}, {"dia_n": 2, "hora": 20, "eventos": 54}, {"dia_n": 2, "hora": 21, "eventos": 38}, {"dia_n": 2, "hora": 22, "eventos": 29}, {"dia_n": 3, "hora": 1, "eventos": 4}, {"dia_n": 3, "hora": 2, "eventos": 2}, {"dia_n": 3, "hora": 7, "eventos": 7}, {"dia_n": 3, "hora": 8, "eventos": 8}, {"dia_n": 3, "hora": 9, "eventos": 11}, {"dia_n": 3, "hora": 10, "eventos": 3}, {"dia_n": 3, "hora": 11, "eventos": 3}, {"dia_n": 3, "hora": 12, "eventos": 6}, {"dia_n": 3, "hora": 13, "eventos": 24}, {"dia_n": 3, "hora": 14, "eventos": 32}, {"dia_n": 3, "hora": 15, "eventos": 18}, {"dia_n": 3, "hora": 16, "eventos": 17}, {"dia_n": 3, "hora": 17, "eventos": 25}, {"dia_n": 3, "hora": 18, "eventos": 32}, {"dia_n": 3, "hora": 19, "eventos": 8}, {"dia_n": 3, "hora": 20, "eventos": 8}, {"dia_n": 3, "hora": 21, "eventos": 44}, {"dia_n": 3, "hora": 22, "eventos": 64}, {"dia_n": 3, "hora": 23, "eventos": 40}, {"dia_n": 4, "hora": 0, "eventos": 11}, {"dia_n": 4, "hora": 1, "eventos": 20}, {"dia_n": 4, "hora": 3, "eventos": 3}, {"dia_n": 4, "hora": 7, "eventos": 7}, {"dia_n": 4, "hora": 8, "eventos": 4}, {"dia_n": 4, "hora": 9, "eventos": 19}, {"dia_n": 4, "hora": 10, "eventos": 13}, {"dia_n": 4, "hora": 11, "eventos": 25}, {"dia_n": 4, "hora": 12, "eventos": 13}, {"dia_n": 4, "hora": 13, "eventos": 16}, {"dia_n": 4, "hora": 14, "eventos": 23}, {"dia_n": 4, "hora": 15, "eventos": 25}, {"dia_n": 4, "hora": 16, "eventos": 39}, {"dia_n": 4, "hora": 17, "eventos": 13}, {"dia_n": 4, "hora": 18, "eventos": 188}, {"dia_n": 4, "hora": 19, "eventos": 66}, {"dia_n": 4, "hora": 20, "eventos": 71}, {"dia_n": 4, "hora": 21, "eventos": 56}, {"dia_n": 4, "hora": 22, "eventos": 17}, {"dia_n": 4, "hora": 23, "eventos": 58}, {"dia_n": 5, "hora": 1, "eventos": 1}, {"dia_n": 5, "hora": 6, "eventos": 2}, {"dia_n": 5, "hora": 9, "eventos": 4}, {"dia_n": 5, "hora": 10, "eventos": 15}, {"dia_n": 5, "hora": 11, "eventos": 4}, {"dia_n": 5, "hora": 12, "eventos": 6}, {"dia_n": 5, "hora": 13, "eventos": 2}, {"dia_n": 5, "hora": 14, "eventos": 5}, {"dia_n": 5, "hora": 15, "eventos": 3}, {"dia_n": 5, "hora": 16, "eventos": 23}, {"dia_n": 5, "hora": 17, "eventos": 10}, {"dia_n": 5, "hora": 18, "eventos": 15}, {"dia_n": 5, "hora": 19, "eventos": 12}, {"dia_n": 5, "hora": 20, "eventos": 4}, {"dia_n": 5, "hora": 21, "eventos": 13}, {"dia_n": 5, "hora": 22, "eventos": 15}, {"dia_n": 5, "hora": 23, "eventos": 62}, {"dia_n": 6, "hora": 0, "eventos": 2}, {"dia_n": 6, "hora": 1, "eventos": 2}, {"dia_n": 6, "hora": 2, "eventos": 3}, {"dia_n": 6, "hora": 10, "eventos": 6}, {"dia_n": 6, "hora": 11, "eventos": 2}, {"dia_n": 6, "hora": 12, "eventos": 3}, {"dia_n": 6, "hora": 13, "eventos": 31}, {"dia_n": 6, "hora": 14, "eventos": 39}, {"dia_n": 6, "hora": 15, "eventos": 20}, {"dia_n": 6, "hora": 16, "eventos": 8}, {"dia_n": 6, "hora": 17, "eventos": 10}, {"dia_n": 6, "hora": 18, "eventos": 5}, {"dia_n": 6, "hora": 19, "eventos": 7}, {"dia_n": 6, "hora": 20, "eventos": 7}, {"dia_n": 6, "hora": 21, "eventos": 8}, {"dia_n": 6, "hora": 22, "eventos": 14}, {"dia_n": 6, "hora": 23, "eventos": 8}], "asistencia": [{"grupo": "Confirmaron asistencia", "estudiantes": 32, "entregaron": 18}, {"grupo": "No confirmaron asistencia", "estudiantes": 13, "entregaron": 0}]};
+window.dash = (function(){
+  const fns = {};
+  const run = (n) => document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => { try { fns[n](el); } catch (e) { console.error(n, e); } });
+  return {
+    colors: ['#2f6fb0', '#d08a2e', '#3f8f63', '#8a5cb8'],
+    data: (id) => ({status: 'ok', data: window.AA_DATA[id]}),
+    draw: (n, fn) => { if (fn) fns[n] = fn; else run(n); },
+    _runAll: () => Object.keys(fns).forEach(run)
+  };
+})();
+</script>
+<div class="aa-page"><div class="aa">
+  <header class="aa-head" id="encabezado">
+    <h1>Claves para utilizar la IA · Taller para ingresantes 2026</h1>
+    <p class="aa-sub" style="margin-bottom:2px">Participación de los estudiantes en el aula virtual</p>
+    <p class="aa-sub">Uso del aula virtual en las tres ediciones del taller · Registros disponibles del 30/4 al 28/11/2026 · Datos anonimizados y agregados</p>
+    <p class="aa-lead">Las tres ediciones suman <b>136</b> participantes con actividad en el aula. De ellos, <b>61</b> completaron la actividad para acceder a los créditos (63,2 % en la edición 2 y 40,0 % en la 3) y <b>58</b> de esos 61 abrieron la devolución. En la edición 1, cuyos registros de cursada no se conservan, la cátedra informa <b>120</b> inscriptos, <b>28</b> entregas y <b>25</b> aprobaciones. Los registros no cubren por igual a las tres ediciones: de la 1 solo quedan visitas posteriores al taller y de la 2 falta el tramo inicial. Donde los datos están completos, el recorrido se corta entre asistir al encuentro y entregar la actividad: en la edición 3, 14 de los 32 participantes que confirmaron asistencia no entregaron.</p>
+  </header>
+
+  <section class="aa-kpis" id="indicadores">
+    <div class="aa-card aa-kpi">
+      <div class="aa-k-label">Participantes con actividad registrada</div>
+      <div class="aa-k-val">136</div>
+      <div class="aa-k-foot">Ed. 1: 23 · Ed. 2: 68 · Ed. 3: 45</div>
+    </div>
+    <div class="aa-card aa-kpi">
+      <div class="aa-k-label">Completaron la actividad para los créditos</div>
+      <div class="aa-k-val">89</div>
+      <div class="aa-k-foot">Ed. 1: 28 (dato de la cátedra) · Ed. 2: 43 (63,2 %) · Ed. 3: 18 (40,0 %)</div>
+    </div>
+    <div class="aa-card aa-kpi">
+      <div class="aa-k-label">Edición 3 · confirmaron asistencia</div>
+      <div class="aa-k-val">71,1 %</div>
+      <div class="aa-k-foot">32 de 45; entregó el 56,3 % de ellos</div>
+    </div>
+    <div class="aa-card aa-kpi">
+      <div class="aa-k-label">Descargaron la presentación</div>
+      <div class="aa-k-val">≈ 55</div>
+      <div class="aa-k-foot">Ed. 1: ≈ 23 (estimado) · Ed. 2: 10 · Ed. 3: 22</div>
+    </div>
+    <div class="aa-card aa-kpi">
+      <div class="aa-k-label">Abrieron la devolución</div>
+      <div class="aa-k-val">≈ 85</div>
+      <div class="aa-k-foot">Ed. 1: ≈ 27 (estimado) · Ed. 2: 40 · Ed. 3: 18</div>
+    </div>
+    <div class="aa-card aa-kpi">
+      <div class="aa-k-label">Volvieron al aula desde julio</div>
+      <div class="aa-k-val">43</div>
+      <div class="aa-k-foot">en su mayoría, visitas breves a la página del aula</div>
+    </div>
+  </section>
+
+  <section class="aa-sec" id="alcance">
+    <h2>1. Qué registros hay de cada edición</h2>
+    <p>El campus conserva registros desde el 30/4/2026. La edición 3 quedó registrada completa; de la edición 2 falta el tramo inicial, que incluye la mayor parte de las entregas; de la edición 1 solo quedan visitas posteriores al taller. Para esta edición se suman los datos informados por la cátedra: 120 inscriptos, 28 entregas y 25 aprobaciones. Según la cátedra, las tres ediciones reunieron 290 inscriptos (120, 120 y 50). Por eso las comparaciones entre ediciones se apoyan en quiénes completaron la actividad y abrieron la devolución, que sí quedó registrado, y no en el conteo de entregas.</p>
+    <div class="aa-card">
+      <h3>Participantes activos por mes</h3>
+      <p class="aa-desc">Participantes distintos con al menos una acción en el aula de cada edición.</p>
+      <div class="aa-legend"><span data-draw="lg_1B">—</span><span data-draw="lg_Ab">—</span><span data-draw="lg_My">—</span></div>
+      <div class="aa-chart" data-draw="ch_meses"></div>
+    </div>
+  </section>
+
+  <section class="aa-sec" id="recorrido">
+    <h2>2. Recorrido de los participantes en el aula</h2>
+    <p>Porcentaje sobre los participantes con actividad registrada en cada edición. En la edición 2, la barra de entregas solo cuenta las que ocurrieron desde el 30/4: la calificación registrada es la mejor aproximación a quiénes completaron la actividad.</p>
+    <div class="aa-grid2">
+      <div class="aa-card">
+        <h3>Edición 2 · 68 participantes</h3>
+        <p class="aa-desc">De los 12 que entregaron dentro del período registrado, 7 ya tenían una calificación previa: se trata de reentregas.</p>
+        <div class="aa-hb" data-draw="ch_rec_E2"></div>
+      </div>
+      <div class="aa-card">
+        <h3>Edición 3 · 45 participantes</h3>
+        <p class="aa-desc">Edición con registros completos y con asistencia tomada en el aula.</p>
+        <div class="aa-hb" data-draw="ch_rec_E3"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="aa-sec" id="semanas">
+    <h2>3. Semana a semana: entregas y actividad en el aula</h2>
+    <p>Las entregas de la edición 3 se concentran en las dos semanas posteriores al encuentro (15/5), con un pico el 29/5. En la edición 2 quedaron registradas pocas entregas, porque la mayoría ocurrió antes del 30/4.</p>
+    <div class="aa-grid2">
+      <div class="aa-card">
+        <h3>Edición 2</h3>
+        <p class="aa-desc">Primera entrega registrada de cada participante, por semana (semana que comienza el lunes indicado).</p>
+        
+        <div class="aa-chart" data-draw="ch_sem_E2"></div>
+      </div>
+      <div class="aa-card">
+        <h3>Edición 3</h3>
+        <p class="aa-desc">Primera entrega de cada participante, por semana.</p>
+        
+        <div class="aa-chart" data-draw="ch_sem_E3"></div>
+      </div>
+    </div>
+    <div class="aa-card" style="margin-top:20px">
+      <h3>Participantes activos por semana (% del total de cada edición)</h3>
+      <p class="aa-desc">En la edición 3, 9 de cada 10 participantes entraron la semana del encuentro; en junio oscila entre el 9 % y el 31 %, con un repunte la semana del 15/6. La edición 2 muestra una curva más baja y extendida, coherente con registros que empiezan después del encuentro.</p>
+      <div class="aa-legend"><span data-draw="lg_Ab2">—</span><span data-draw="lg_My2">—</span></div>
+      <div class="aa-chart" data-draw="ch_activos"></div>
+    </div>
+  </section>
+
+  <section class="aa-sec" id="asistencia">
+    <h2>4. Asistencia y entrega (edición 3)</h2>
+    <p>Ningún participante que no confirmó asistencia entregó la actividad. Entre quienes asistieron, poco más de la mitad completó la entrega.</p>
+    
+      <div class="aa-card">
+        <h3>Entrega según asistencia confirmada</h3>
+        <p class="aa-desc">Porcentaje de cada grupo que entregó la actividad para acceder a los créditos.</p>
+        <div class="aa-hb" data-draw="ch_asis"></div>
+      </div>
+  </section>
+
+  <section class="aa-sec" id="uso">
+    <h2>5. Qué hacen y cuándo entran</h2>
+    <p>La mayor parte de las acciones ocurre en la tarea: consultar el estado de la entrega, subir el archivo, leer la devolución. La presentación del taller la descargó casi la mitad de los participantes de la edición 3 (48,9 %) y el 14,7 % en la edición 2. El uso desde la app móvil es minoritario (13,1 % de las acciones en la edición 2 y 17,2 % en la 3).</p>
+    <div class="aa-grid2">
+      <div class="aa-card">
+        <h3>Distribución de las acciones por tipo de espacio</h3>
+        <p class="aa-desc">Porcentaje de las acciones de participantes en cada edición.</p>
+        <div class="aa-legend"><span data-draw="lg_Ab3">—</span><span data-draw="lg_My3">—</span></div>
+        <div class="aa-hb" data-draw="ch_comp"></div>
+      </div>
+      <div class="aa-card">
+        <h3>Día y hora de las acciones (ediciones 2 y 3)</h3>
+        <p class="aa-desc">Hora de Argentina. Más oscuro, más acciones.</p>
+        <div class="aa-heat" data-draw="ch_heat"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="aa-sec" id="tabla">
+    <h2>6. Las tres ediciones en una tabla</h2>
+    <p>Valores calculados sobre los registros disponibles. Los guiones indican datos que no existen en el aula o que quedaron fuera del período registrado. * Edición 2: solo entregas desde el 30/4. † Edición 1: dato informado por la cátedra, que no surge de los registros (120 inscriptos, 28 entregas, 25 aprobadas). ‡ Edición 1: valor estimado a partir de las ediciones 2 y 3 (proporción de devoluciones abiertas sobre actividades completadas, 58 de 61, y de descargas sobre inscriptos, 32 de 170).</p>
+    <div class="aa-card aa-tablewrap">
+      <table class="aa-table">
+        <thead><tr><th>Edición</th><th>Participantes</th><th>Acciones registradas</th><th>Abrieron la tarea</th><th>Entregaron (en registros)</th><th>Completaron la actividad</th><th>Abrieron la devolución</th><th>Descargaron la presentación</th><th>Confirmaron asistencia</th><th>Días activos (mediana)</th><th>Activos desde julio</th></tr></thead>
+        <tbody data-draw="tb_ed"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="aa-sec" id="para-conversar">
+    <h2>Para conversar en la reunión</h2>
+    <div class="aa-card">
+      <ol class="aa-qs">
+        <li><b>De la asistencia a la entrega.</b> En la edición 3, 14 participantes asistieron y no entregaron. ¿La consigna de la actividad para los créditos quedó clara en el encuentro? ¿Conviene dar un tiempo de trabajo dentro del taller para iniciarla?</li>
+        <li><b>Reentregas.</b> En la edición 2, 7 participantes volvieron a entregar después de una primera calificación. ¿Conviene prever esa instancia en todas las ediciones?</li>
+        <li><b>Retorno meses después.</b> 43 participantes volvieron al aula entre julio y noviembre; la mayoría solo entró a la página principal y algunos revisaron el estado de su entrega o la devolución. ¿Están verificando si se les acreditaron los créditos? ¿Hace falta un aviso de cierre con esa información?</li>
+        <li><b>La presentación del taller.</b> En la edición 2 casi nadie la descargó y en la 3, menos de la mitad. ¿La reemplazamos por un material breve de consulta pensado para quien no asistió o para retomar después?</li>
+        <li><b>Registros.</b> El campus borra los registros con el tiempo: para las próximas ediciones, conviene exportarlos al cierre de cada una.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer class="aa-foot" id="notas-metodologicas">
+    <details>
+      <summary>Notas sobre los datos y cómo se calcularon</summary>
+      <ul>
+        <li>Fuentes: informes de registros (logs) de las tres aulas del taller, descargados el 1/12/2026. Los participantes figuran con códigos; este informe solo muestra datos agregados. Los códigos se asignaron por separado en cada aula, así que no es posible saber si una misma persona participó en más de una edición.</li>
+        <li>Período cubierto: el registro más antiguo es del 30/4/2026 a las 21 h en las tres aulas, lo que sugiere un límite de conservación del campus. La edición 1 y el comienzo de la edición 2 quedaron fuera. Los datos de inscripción, entrega y aprobación de la edición 1 provienen de la cátedra.</li>
+        <li>Participantes: usuarios con al menos una acción en el aula durante el período registrado. No se dispone de la lista de inscriptos, por lo que no se puede calcular cuántos inscriptos nunca entraron. Las acciones docentes no figuran en los registros exportados.</li>
+        <li>“Entregó”: subida de archivo, creación o envío de la entrega en la tarea “Actividad para acceder a los créditos”. “Completaron la actividad”: el registro muestra una calificación cargada para ese participante en la actividad; se toma como evidencia de que la entrega se completó. El valor de la nota no figura en los registros.</li>
+        <li>Asistencia: registro “Asistencia confirmada por el alumno” en la actividad de asistencia del aula de la edición 3; las otras dos aulas no tienen esa actividad.</li>
+      </ul>
+    </details>
+  </footer>
+  <p class="aa-credit">Cátedra de Alfabetización Académica · Universidad Provincial de Ezeiza · Datos de las aulas virtuales al 1/12/2026.</p>
+</div></div>
+<script>
+(function(){
+  const loc = d3.formatLocale({decimal: ',', thousands: '.', grouping: [3], currency: ['$','']});
+  const fInt = loc.format(',d'), f1 = loc.format('.1f');
+  const pDate = d3.utcParse('%Y-%m-%d'), fDay = d3.utcFormat('%-d/%-m');
+  const MES = {'2026-05':'May','2026-06':'Jun','2026-07':'Jul','2026-08':'Ago','2026-09':'Sep','2026-10':'Oct','2026-11':'Nov'};
+  const LAB = {'E1':'Edición 1','E2':'Edición 2','E3':'Edición 3'};
+  const ED = {'E1':'#8a5cb8','E2':'#2f6fb0','E3':'#d08a2e'};
+  const D = (k) => window.AA_DATA[k];
+  function tipFor(el){
+    let t = el.querySelector(':scope > .aa-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'aa-tip'; t.hidden = true; el.appendChild(t); }
+    return {
+      show(ev, lines){
+        t.replaceChildren(...lines.map((s,i) => { const d = document.createElement('div'); d.textContent = s; if (i===0) d.style.fontWeight = '500'; return d; }));
+        t.hidden = false;
+        const b = el.getBoundingClientRect();
+        let x = ev.clientX - b.left + 12, y = ev.clientY - b.top + 12;
+        const w = t.offsetWidth, h = t.offsetHeight;
+        if (x + w > b.width) x = Math.max(0, ev.clientX - b.left - w - 12);
+        if (y + h > b.height + 40) y = Math.max(0, ev.clientY - b.top - h - 12);
+        t.style.left = x + 'px'; t.style.top = y + 'px';
+      },
+      hide(){ t.hidden = true; }
+    };
+  }
+  // grouped vertical bars
+  function gbar(el, cats, series, o){
+    el.replaceChildren();
+    const W = Math.max(260, el.clientWidth), H = o.height || 220;
+    const m = {t: 18, r: 8, b: 26, l: 8};
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role','img').attr('aria-label', o.aria);
+    const x = d3.scaleBand().domain(cats.map(c => c.key)).range([m.l, W - m.r]).padding(0.2);
+    const xi = d3.scaleBand().domain(series.map(s => s.key)).range([0, x.bandwidth()]).padding(0.08);
+    const ymax = o.yMax || (d3.max(cats, c => d3.max(series, s => c[s.key])) * 1.18) || 1;
+    const y = d3.scaleLinear().domain([0, ymax]).range([H - m.b, m.t]);
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)');
+    const tip = tipFor(el);
+    cats.forEach((c) => {
+      const g = svg.append('g');
+      series.forEach((s) => {
+        const v = c[s.key] || 0;
+        g.append('rect').attr('x', x(c.key) + xi(s.key)).attr('width', xi.bandwidth()).attr('y', y(v)).attr('height', Math.max(0, y(0) - y(v))).attr('rx', 2).style('fill', s.color);
+        if (xi.bandwidth() > 13 && v > 0) g.append('text').attr('class','aa-vlab').attr('x', x(c.key) + xi(s.key) + xi.bandwidth()/2).attr('y', y(v) - 4).attr('text-anchor','middle').text(o.lab ? o.lab(v) : fInt(v));
+      });
+      g.append('text').attr('x', x(c.key) + x.bandwidth()/2).attr('y', H - m.b + 15).attr('text-anchor','middle').text(c.label);
+      g.append('rect').attr('x', x(c.key) - x.step()*x.paddingInner()/2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).style('fill','transparent')
+        .on('mousemove', (ev) => tip.show(ev, o.tip(c))).on('mouseleave', () => tip.hide());
+    });
+  }
+  function hbar(el, rows, o){
+    el.replaceChildren();
+    const tip = tipFor(el);
+    const max = o.max || d3.max(rows, d => o.v(d)) || 1;
+    rows.forEach((d) => {
+      const r = document.createElement('div'); r.className = 'aa-hb-row';
+      const lab = document.createElement('div'); lab.className = 'aa-hb-lab'; lab.textContent = o.label(d);
+      if (o.sub) { const s = document.createElement('small'); s.textContent = o.sub(d); lab.appendChild(s); }
+      const tr = document.createElement('div'); tr.className = 'aa-hb-track';
+      const f = document.createElement('div'); f.className = 'aa-hb-fill'; f.style.width = (100 * (o.v(d) || 0) / max) + '%'; f.style.background = o.color ? o.color(d) : '#2f6fb0'; tr.appendChild(f);
+      const val = document.createElement('div'); val.className = 'aa-hb-val'; val.textContent = o.val(d);
+      r.append(lab, tr, val);
+      r.addEventListener('mousemove', (ev) => tip.show(ev, o.tip(d)));
+      r.addEventListener('mouseleave', () => tip.hide());
+      el.appendChild(r);
+    });
+  }
+  const sw = (name, color, text) => dash.draw(name, (el) => { el.style.setProperty('--sw', color); el.textContent = text; });
+  sw('lg_1B', ED['E1'], 'Edición 1'); sw('lg_Ab', ED.E2, 'Edición 2'); sw('lg_My', ED.E3, 'Edición 3');
+  sw('lg_Ab2', ED.E2, 'Edición 2'); sw('lg_My2', ED.E3, 'Edición 3');
+  sw('lg_Ab3', ED.E2, 'Edición 2'); sw('lg_My3', ED.E3, 'Edición 3');
+  const R = (ed) => D('resumen').find(r => r.edicion === ed);
+
+  dash.draw('ch_meses', (el) => {
+    const ms = d3.groups(D('meses'), d => d.mes).map(([k, rows]) => { const c = {key: k, label: MES[k]}; rows.forEach(r => { c[r.edicion] = r.activos; c['ev_' + r.edicion] = r.eventos; }); return c; });
+    gbar(el, ms, ['E1','E2','E3'].map(e => ({key: e, color: ED[e]})), {aria: 'Participantes activos por mes y edición',
+      tip: c => [MES[c.key] + ' 2026', ...['E1','E2','E3'].map(e => LAB[e] + ': ' + fInt(c[e]) + ' participantes · ' + fInt(c['ev_' + e]) + ' acciones')]});
+  });
+
+  function recorrido(ed){
+    const r = R(ed), n = r.participantes;
+    const rows = [
+      {k: 'Abrieron la tarea', v: r.abrieron_tarea},
+      {k: 'Entregaron la actividad', v: r.entregaron_reg, nota: ed === 'E2' ? 'solo entregas desde el 30/4' : null},
+      {k: 'Completaron la actividad', v: r.calificados},
+      {k: 'Abrieron la devolución', v: r.vieron_retro},
+      {k: 'Descargaron la presentación', v: r.descargaron_pres}];
+    if (ed === 'E3') rows.unshift({k: 'Confirmaron asistencia', v: r.asistencia});
+    return rows.map(d => Object.assign(d, {pct: 100 * d.v / n, n}));
+  }
+  ['E2','E3'].forEach((ed) => dash.draw('ch_rec_' + ed, (el) => {
+    hbar(el, recorrido(ed), {max: 100, label: d => d.k, sub: d => d.nota || (fInt(d.v) + ' participantes'),
+      v: d => d.pct, color: d => d.nota ? '#c9c4b8' : ED[ed], val: d => f1(d.pct) + ' %',
+      tip: d => [d.k, fInt(d.v) + ' de ' + fInt(d.n) + ' participantes (' + f1(d.pct) + ' %)'].concat(d.nota ? ['Dato parcial: ' + d.nota] : [])});
+  }));
+
+  ['E2','E3'].forEach((ed) => dash.draw('ch_sem_' + ed, (el) => {
+    const rows = D('semanal').filter(r => r.edicion === ed).map(r => Object.assign({}, r, {key: r.semana, label: fDay(pDate(r.semana))}));
+    gbar(el, rows, [{key: 'entregas', color: ED[ed]}], {aria: 'Entregas por semana, ' + LAB[ed],
+      tip: d => ['Semana del ' + d.label, fInt(d.entregas) + ' primeras entregas', fInt(d.activos) + ' participantes activos']});
+  }));
+
+  dash.draw('ch_activos', (el) => {
+    const by = d3.group(D('semanal'), d => d.semana);
+    const rows = Array.from(by, ([k, rs]) => { const c = {key: k, label: fDay(pDate(k))}; rs.forEach(r => { c[r.edicion] = r.pct_activos; c['n_' + r.edicion] = r.activos; }); return c; });
+    gbar(el, rows, [{key: 'E2', color: ED.E2}, {key: 'E3', color: ED.E3}], {yMax: 100, lab: v => fInt(Math.round(v)), aria: 'Porcentaje de participantes activos por semana',
+      tip: c => ['Semana del ' + c.label, 'Edición 2: ' + f1(c.E2) + ' % (' + fInt(c.n_E2) + ')', 'Edición 3: ' + f1(c.E3) + ' % (' + fInt(c.n_E3) + ')']});
+  });
+
+  dash.draw('ch_asis', (el) => {
+    hbar(el, D('asistencia'), {max: 100, label: d => d.grupo, sub: d => fInt(d.estudiantes) + ' participantes',
+      v: d => 100 * d.entregaron / d.estudiantes, color: () => ED.E3, val: d => f1(100 * d.entregaron / d.estudiantes) + ' %',
+      tip: d => [d.grupo, fInt(d.entregaron) + ' de ' + fInt(d.estudiantes) + ' entregaron la actividad']});
+  });
+
+  dash.draw('ch_comp', (el) => {
+    const tipos = ['Tarea','Curso','Asistencia','Archivo'];
+    const NOM = {Tarea: 'Tarea (actividad para créditos)', Curso: 'Página principal del aula', Asistencia: 'Registro de asistencia', Archivo: 'Presentación del taller'};
+    const rows = [];
+    tipos.forEach(t => ['E2','E3'].forEach(e => { const r = D('componentes').find(c => c.tipo === t && c.edicion === e); rows.push({t, e, pct: r ? r.pct : 0, ev: r ? r.eventos : 0, p: r ? r.participantes : 0}); }));
+    hbar(el, rows, {max: 100, label: d => d.e === 'E2' ? NOM[d.t] : '', sub: d => LAB[d.e], v: d => d.pct, color: d => ED[d.e], val: d => d.ev ? f1(d.pct) + ' %' : '—',
+      tip: d => [NOM[d.t] + ' · ' + LAB[d.e], d.ev ? fInt(d.ev) + ' acciones (' + f1(d.pct) + ' %)' : 'No existe en esta aula', d.ev ? fInt(d.p) + ' participantes' : '']});
+  });
+
+  dash.draw('ch_heat', (el) => {
+    const rows = D('horarios');
+    el.replaceChildren();
+    const tip = tipFor(el);
+    const dias = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+    const by = new Map(rows.map(r => [r.dia_n + '-' + r.hora, r.eventos]));
+    const max = d3.max(rows, r => r.eventos) || 1;
+    const narrow = el.clientWidth < 520;
+    el.appendChild(document.createElement('div'));
+    for (let h = 0; h < 24; h++) { const c = document.createElement('div'); c.className = 'aa-hh'; c.textContent = (h % (narrow ? 6 : 3) === 0) ? h + 'h' : ''; el.appendChild(c); }
+    dias.forEach((dn, di) => {
+      const l = document.createElement('div'); l.className = 'aa-hl'; l.textContent = dn; el.appendChild(l);
+      for (let h = 0; h < 24; h++) {
+        const v = by.get(di + '-' + h) || 0;
+        const c = document.createElement('div');
+        c.style.background = '#2f6fb0';
+        c.style.opacity = String(0.06 + 0.94 * Math.sqrt(v / max));
+        c.addEventListener('mousemove', (ev) => tip.show(ev, [dn + ' ' + h + ':00 a ' + h + ':59', fInt(v) + ' acciones']));
+        c.addEventListener('mouseleave', () => tip.hide());
+        el.appendChild(c);
+      }
+    });
+  });
+
+  dash.draw('tb_ed', (el) => {
+    el.replaceChildren();
+    const cols = [['edicion'], ['participantes'], ['eventos'], ['abrieron_tarea'], ['entregaron_reg'], ['calificados'], ['vieron_retro'], ['descargaron_pres'], ['asistencia'], ['dias_mediana'], ['activos_desde_julio']];
+    D('resumen').forEach((d) => {
+      const tr = document.createElement('tr');
+      cols.forEach(([c]) => {
+        const td = document.createElement('td'); let v = d[c];
+        let txt = c === 'edicion' ? LAB[v] : fInt(Math.round(v));
+        if (c === 'asistencia' && d.edicion !== 'E3') txt = '—';
+        if (c === 'entregaron_reg' && d.edicion !== 'E3') { txt = d.edicion === 'E1' ? '—' : txt + '*'; td.className = 'aa-warn'; }
+        if (c === 'calificados' && d.edicion === 'E1') txt = '28 †';
+        if (c === 'vieron_retro' && d.edicion === 'E1') txt = '≈ 27 ‡';
+        if (c === 'descargaron_pres' && d.edicion === 'E1') txt = '≈ 23 ‡';
+        td.textContent = txt; tr.appendChild(td);
+      });
+      el.appendChild(tr);
+    });
+  });
+})();
+</script>
+<script>
+dash._runAll();
+let aaT; window.addEventListener('resize', () => { clearTimeout(aaT); aaT = setTimeout(dash._runAll, 150); });
+</script>
+</body>
+</html>
